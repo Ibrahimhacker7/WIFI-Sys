@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مبيعات الكروت - KayanTeck</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --text-color: #f5f5f5;
+            --accent-orange: #ff7700;
+            --accent-red: #ff3366;
+            --accent-gray: #444444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .page-title {
+            margin-bottom: 1.5rem;
+            color: var(--accent-orange);
+            border-bottom: 2px solid var(--accent-orange);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-orange);
+            font-size: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-red);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            background-color: var(--accent-orange);
+            padding: 1rem;
+            font-weight: bold;
+        }
+
+        .card-body {
+            padding: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 0.8rem;
+            text-align: right;
+            border-bottom: 1px solid var(--accent-gray);
+        }
+
+        th {
+            background-color: var(--accent-gray);
+            color: var(--accent-orange);
+        }
+
+        tr:hover {
+            background-color: rgba(255, 119, 0, 0.1);
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--accent-orange);
+        }
+
+        .filter-group input, .filter-group select {
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: 1px solid var(--accent-gray);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-search {
+            background-color: var(--accent-orange);
+            color: white;
+        }
+
+        .btn-reset {
+            background-color: var(--accent-gray);
+            color: white;
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-completed {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .status-pending {
+            background-color: #FF9800;
+            color: white;
+        }
+
+        .status-cancelled {
+            background-color: #f44336;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            body {
+                padding: 1rem;
+            }
+            
+            table {
+                font-size: 0.8rem;
+            }
+            
+            th, td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2 class="page-title">مبيعات الكروت</h2>
+    
+    <div class="card">
+        <div class="card-header">فلاتر البحث</div>
+        <div class="card-body">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="from-date">من تاريخ:</label>
+                    <input type="date" id="from-date">
+                </div>
+                <div class="filter-group">
+                    <label for="to-date">إلى تاريخ:</label>
+                    <input type="date" id="to-date">
+                </div>
+                <div class="filter-group">
+                    <label for="card-type">نوع الكارت:</label>
+                    <select id="card-type">
+                        <option value="">الكل</option>
+                        <option value="3days">3 أيام</option>
+                        <option value="7days">7 أيام</option>
+                        <option value="30days">30 يوم</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="seller">البائع:</label>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button class="btn btn-search" onclick="filterSales()">بحث</button>
+                <button class="btn btn-reset" onclick="resetFilters()">إعادة الضبط</button>
+            </div>
+        </div>
+    </div>
+                <button class="btn btn-search" onclick="filterSales()">بحث</button>
+                <button class="btn btn-reset" onclick="resetFilters()">إعادة الضبط</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>إجمالي المبيعات اليوم</h3>
+            <div class="stat-value">24 كارت</div>
+        </div>
+        <div class="stat-card">
+            <h3>إجمالي المبيعات الأسبوعي</h3>
+            <div class="stat-value">158 كارت</div>
+        </div>
+        <div class="stat-card">
+            <h3>إجمالي المبيعات الشهري</h3>
+            <div class="stat-value">542 كارت</div>
+        </div>
+        <div class="stat-card">
+            <h3>إجمالي الإيرادات</h3>
+            <div class="stat-value">12,540 ج.م</div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">تفاصيل المبيعات</div>
+        <div class="card-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم العملية</th>
+                        <th>نوع الكارت</th>
+                        <th>السعر</th>
+                        <th>التاريخ</th>
+                        <th>البائع</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#12345</td>
+                        <td>كارت 7 أيام</td>
+                        <td>50 ج.م</td>
+                        <td>2024-08-25</td>
+                        <td>أحمد محمد</td>
+                        <td><span class="status-badge status-completed">مكتمل</span></td>
+                    </tr>
+                    <tr>
+                        <td>#12346</td>
+                        <td>كارت 30 يوم</td>
+                        <td>150 ج.м</td>
+                        <td>2024-08-25</td>
+                        <td>محمود علي</td>
+                        <td><span class="status-badge status-completed">مكتمل</span></td>
+                    </tr>
+                    <tr>
+                        <td>#12347</td>
+                        <td>كارت 3 أيام</td>
+                        <td>25 ج.م</td>
+                        <td>2024-08-25</td>
+                        <td>سارة خالد</td>
+                        <td><span class="status-badge status-pending">معلق</span></td>
+                    </tr>
+                    <tr>
+                        <td>#12348</td>
+                        <td>كارت 7 أيام</td>
+                        <td>50 ج.م</td>
+                        <td>2024-08-24</td>
+                        <td>أحمد محمد</td>
+                        <td><span class="status-badge status-completed">مكتمل</span></td>
+                    </tr>
+                    <tr>
+                        <td>#12349</td>
+                        <td>كارت 30 يوم</td>
+                        <td>150 ج.م</td>
+                        <td>2024-08-24</td>
+                        <td>محمود علي</td>
+                        <td><span class="status-badge status-completed">مكتمل</span></td>
+                    </tr>
+                    <tr>
+                        <td>#12350</td>
+                        <td>كارت 7 أيام</td>
+                        <td>50 ج.م</td>
+                        <td>2024-08-23</td>
+                        <td>سارة خالد</td>
+                        <td><span class="status-badge status-cancelled">ملغي</span></td>
+                    </tr>
+                    <tr>
+                        <td>#12351</td>
+                        <td>كارت 3 أيام</td>
+                        <td>25 ج.م</td>
+                        <td>2024-08-23</td>
+                        <td>أحمد محمد</td>
+                        <td><span class="status-badge status-completed">مكتمل</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function filterSales() {
+            const fromDate = document.getElementById('from-date').value;
+            const toDate = document.getElementById('to-date').value;
+            const cardType = document.getElementById('card-type').value;
+            const seller = document.getElementById('seller').value;
+            
+            console.log('تصفية المبيعات:', { fromDate, toDate, cardType, seller });
+            alert('تم تطبيق عوامل التصفية بنجاح');
+        }
+
+        function resetFilters() {
+            document.getElementById('from-date').value = '';
+            document.getElementById('to-date').value = '';
+            document.getElementById('card-type').value = '';
+            document.getElementById('seller').value = '';
+            
+            console.log('تم إعادة ضبط الفلاتر');
+            alert('تم إعادة ضبط الفلاتر وعرض جميع المبيعات');
+        }
+    </script>
+</body>
+</html>

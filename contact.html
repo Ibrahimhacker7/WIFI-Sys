@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتصل بنا - KayanTeck</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+        .page-title {
+            color: #ff7700;
+            border-bottom: 2px solid #ff7700;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .card {
+            background-color: #2d2d2d;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .contact-method {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .contact-method h3 {
+            color: #ff7700;
+            margin-top: 0;
+        }
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #ff7700;
+        }
+        .contact-info {
+            margin: 10px 0;
+        }
+        .btn {
+            padding: 10px 20px;
+            background-color: #ff7700;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ff7700;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: #444;
+            color: white;
+            border: 1px solid #666;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        .faq-section {
+            margin-top: 40px;
+        }
+        .faq-item {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 15px;
+        }
+        .faq-question {
+            color: #ff7700;
+            cursor: pointer;
+            margin: 0;
+            padding: 10px 0;
+        }
+        .faq-answer {
+            color: #ccc;
+            padding: 10px;
+            background: #1a1a1a;
+            border-radius: 4px;
+            margin-top: 5px;
+            display: none;
+        }
+        .working-hours {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .working-hours h4 {
+            color: #ff7700;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="page-title">اتصل بنا</h2>
+    
+    <div class="card">
+        <h3>طرق التواصل</h3>
+        <div class="contact-methods">
+            <div class="contact-method">
+                <div class="contact-icon">📞</div>
+                <h3>الدعم الهاتفي</h3>
+                <div class="contact-info">+966 12 345 6789</div>
+                <p>متاح من الأحد إلى الخميس</p>
+                <p>8:00 ص - 5:00 م</p>
+                <a href="tel:+966123456789" class="btn">اتصال الآن</a>
+            </div>
+            
+            <div class="contact-method">
+                <div class="contact-icon">✉️</div>
+                <h3>البريد الإلكتروني</h3>
+                <div class="contact-info">support@kayanteck.com</div>
+                <p>رد خلال 24 ساعة</p>
+                <a href="mailto:support@kayanteck.com" class="btn">إرسال بريد</a>
+            </div>
+            
+            <div class="contact-method">
+                <div class="contact-icon">💬</div>
+                <h3>الدردشة الحية</h3>
+                <div class="contact-info">متاح خلال أوقات العمل</div>
+                <p>دردشة فورية مع الدعم</p>
+                <button class="btn">بدء الدردشة</button>
+            </div>
+        </div>
+
+        <h3>إرسال رسالة</h3>
+        <form>
+            <div class="form-group">
+                <label for="name">الاسم الكامل:</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">البريد الإلكتروني:</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">رقم الهاتف:</label>
+                <input type="tel" id="phone">
+            </div>
+            <div class="form-group">
+                <label for="subject">موضوع الرسالة:</label>
+                <select id="subject" required>
+                    <option value="">اختر الموضوع</option>
+                    <option value="technical">دعم فني</option>
+                    <option value="billing">استفسار مالي</option>
+                    <option value="complaint">شكوى</option>
+                    <option value="suggestion">اقتراح</option>
+                    <option value="other">أخرى</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">الرسالة:</label>
+                <textarea id="message" required></textarea>
+            </div>
+            <button type="submit" class="btn">إرسال الرسالة</button>
+        </form>
+
+        <div class="working-hours">
+            <h4>أوقات العمل الرسمية:</h4>
+            <p>🕒 الأحد - الخميس: 8:00 ص - 5:00 م</p>
+            <p>🕒 الجمعة - السبت: إجازة رسمية</p>
+            <p>⏰ توقيت المملكة العربية السعودية (GMT+3)</p>
+        </div>
+
+        <div class="faq-section">
+            <h3>أسئلة شائعة</h3>
+            <div class="faq-item">
+                <h4 class="faq-question" onclick="toggleFAQ(this)">ما هي أوقات استجابة الدعم الفني؟</h4>
+                <div class="faq-answer">عادة ما يتم الرد على الاستفسارات خلال 24 ساعة عمل. للحالات الطارئة، يرجى استخدام الدعم الهاتفي.</div>
+            </div>
+            <div class="faq-item">
+                <h4 class="faq-question" onclick="toggleFAQ(this)">كيف يمكنني تتبع حالة التذكرة؟</h4>
+                <div class="faq-answer">يمكنك تتبع حالة التذكرة من خلال نظام التذاكر في لوحة التحكم. ستتلقى أيضًا إشعارات عبر البريد الإلكتروني.</div>
+            </div>
+            <div class="faq-item">
+                <h4 class="faq-question" onclick="toggleFAQ(this)">هل الدعم الفني متاح 24/7؟</h4>
+                <div class="faq-answer">حاليًا، الدعم الفني متاح خلال أوقات العمل الرسمية. نحن نعمل على توفير دعم على مدار الساعة قريبًا.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>

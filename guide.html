@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدليل - KayanTeck</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+        .page-title {
+            color: #ff7700;
+            border-bottom: 2px solid #ff7700;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .card {
+            background-color: #2d2d2d;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .search-box {
+            margin-bottom: 20px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            background: #444;
+            color: white;
+            border: 1px solid #666;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .category {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .category:hover {
+            transform: translateY(-5px);
+        }
+        .category h3 {
+            color: #ff7700;
+            margin-top: 0;
+        }
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #ff7700;
+        }
+        .articles-list {
+            margin-top: 20px;
+        }
+        .article {
+            padding: 15px;
+            border-bottom: 1px solid #444;
+            cursor: pointer;
+        }
+        .article:hover {
+            background: #1a1a1a;
+        }
+        .article h4 {
+            color: #ff7700;
+            margin: 0;
+        }
+        .article p {
+            margin: 5px 0 0 0;
+            color: #ccc;
+        }
+        .article-content {
+            display: none;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        .article-content h3 {
+            color: #ff7700;
+        }
+        .back-btn {
+            padding: 8px 16px;
+            background-color: #444;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="page-title">الدليل والإرشادات</h2>
+    
+    <div class="card">
+        <div class="search-box">
+            <input type="text" placeholder="ابحث في الدليل...">
+        </div>
+
+        <h3>الفئات الرئيسية</h3>
+        <div class="categories">
+            <div class="category">
+                <div class="category-icon">📶</div>
+                <h3>إعدادات الواي فاي</h3>
+                <p>دليل إعدادات وتوصيات الشبكة</p>
+            </div>
+            <div class="category">
+                <div class="category-icon">💳</div>
+                <h3>المدفوعات والفواتير</h3>
+                <p>إرشادات الدفع ومعلومات الفواتير</p>
+            </div>
+            <div class="category">
+                <div class="category-icon">⚙️</div>
+                <h3>استخدام النظام</h3>
+                <p>دليل استخدام منصة KayanTeck</p>
+            </div>
+            <div class="category">
+                <div class="category-icon">🔧</div>
+                <h3>استكشاف الأخطاء</h3>
+                <p>حلول للمشاكل الشائعة</p>
+            </div>
+        </div>
+
+        <h3>المقالات الشائعة</h3>
+        <div class="articles-list">
+            <div class="article" onclick="showArticle(1)">
+                <h4>كيفية إعادة تعيين كلمة مرور الواي فاي</h4>
+                <p>دليل خطوة بخطوة لإعادة تعيين كلمة المرور</p>
+            </div>
+            <div class="article" onclick="showArticle(2)">
+                <h4>حل مشاكل الاتصال بالشبكة</h4>
+                <p>استكشاف أخطاء الاتصال وإصلاحها</p>
+            </div>
+            <div class="article" onclick="showArticle(3)">
+                <h4>كيفية تجديد الباقة</h4>
+                <p>إرشادات تجديد باقات الإنترنت</p>
+            </div>
+            <div class="article" onclick="showArticle(4)">
+                <h4>إعدادات الراوتر الموصى بها</h4>
+                <p>أفضل الإعدادات لأداء مثالي</p>
+            </div>
+        </div>
+
+        <div id="article-content" class="article-content">
+            <button class="back-btn" onclick="hideArticle()">← رجوع</button>
+            <div id="article-body"></div>
+        </div>
+    </div>
+
+    <script>
+        function showArticle(articleId) {
+            const content = document.getElementById('article-body');
+            const container = document.getElementById('article-content');
+            
+            // محتوى المقالات (يمكن استبداله بمحتوى حقيقي)
+            const articles = {
+                1: {
+                    title: "كيفية إعادة تعيين كلمة مرور الواي فاي",
+                    content: `<h3>كيفية إعادة تعيين كلمة مرور الواي فاي</h3>
+                    <p>اتبع هذه الخطوات لإعادة تعيين كلمة مرور الواي فاي:</p>
+                    <ol>
+                        <li>ادخل إلى لوحة تحكم الراوتر عبر المتصفح</li>
+                        <li>ادخل اسم المستخدم وكلمة المرور (عادة admin/admin)</li>
+                        <li>انتقل إلى قسم إعدادات اللاسلكي</li>
+                        <li>غير كلمة المرور في حقل كلمة مرور الواي فاي</li>
+                        <li>احفظ التغييرات وأعد تشغيل الراوتر</li>
+                    </ol>`
+                },
+                2: {
+                    title: "حل مشاكل الاتصال بالشبكة",
+                    content: `<h3>حل مشاكل الاتصال بالشبكة</h3>
+                    <p>إذا كنت تواجه مشاكل في الاتصال، جرب هذه الحلول:</p>
+                    <ul>
+                        <li>أعد تشغيل الراوتر والجهاز</li>
+                        <li>تأكد من أنك ضمن نطاق الشبكة</li>
+                        <li>تحقق من إعدادات IP وDNS</li>
+                        <li>جرب الاتصال من جهاز آخر</li>
+                    </ul>`
+                }
+            };
+
+            if (articles[articleId]) {
+                content.innerHTML = articles[articleId].content;
+                container.style.display = 'block';
+            }
+        }
+
+        function hideArticle() {
+            document.getElementById('article-content').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

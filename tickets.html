@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التذاكر - KayanTeck</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+        .page-title {
+            color: #ff7700;
+            border-bottom: 2px solid #ff7700;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .card {
+            background-color: #2d2d2d;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+        }
+        .tab {
+            padding: 10px 20px;
+            background: #444;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .tab.active {
+            background: #ff7700;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #444;
+        }
+        th {
+            background-color: #444;
+            color: #ff7700;
+        }
+        .btn {
+            padding: 8px 16px;
+            background-color: #ff7700;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .status-open {
+            color: #ffcc00;
+        }
+        .status-in-progress {
+            color: #0099ff;
+        }
+        .status-resolved {
+            color: #00cc66;
+        }
+        .priority-high {
+            color: #ff3366;
+        }
+        .priority-medium {
+            color: #ffcc00;
+        }
+        .priority-low {
+            color: #00cc66;
+        }
+        .new-ticket-form {
+            margin-top: 20px;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 8px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ff7700;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background: #444;
+            color: white;
+            border: 1px solid #666;
+            border-radius: 4px;
+        }
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="page-title">نظام التذاكر</h2>
+    
+    <div class="card">
+        <div class="tabs">
+            <div class="tab active">التذاكر المفتوحة</div>
+            <div class="tab">جميع التذاكر</div>
+            <div class="tab">تذكرة جديدة</div>
+        </div>
+
+        <h3>التذاكر المفتوحة</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>رقم التذكرة</th>
+                    <th>الموضوع</th>
+                    <th>الحالة</th>
+                    <th>الأولوية</th>
+                    <th>آخر تحديث</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#TKT-1001</td>
+                    <td>مشكلة في إتصال الواي فاي</td>
+                    <td class="status-in-progress">قيد المعالجة</td>
+                    <td class="priority-high">عالي</td>
+                    <td>2023-10-15</td>
+                    <td><button class="btn">عرض</button></td>
+                </tr>
+                <tr>
+                    <td>#TKT-1002</td>
+                    <td>استفسار حول تجديد الباقة</td>
+                    <td class="status-open">مفتوحة</td>
+                    <td class="priority-medium">متوسط</td>
+                    <td>2023-10-14</td>
+                    <td><button class="btn">عرض</button></td>
+                </tr>
+                <tr>
+                    <td>#TKT-1003</td>
+                    <td>بطء في سرعة الإنترنت</td>
+                    <td class="status-open">مفتوحة</td>
+                    <td class="priority-medium">متوسط</td>
+                    <td>2023-10-13</td>
+                    <td><button class="btn">عرض</button></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="new-ticket-form">
+            <h3>إنشاء تذكرة جديدة</h3>
+            <form>
+                <div class="form-group">
+                    <label for="subject">موضوع التذكرة:</label>
+                    <input type="text" id="subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">القسم:</label>
+                    <select id="category" required>
+                        <option value="">اختر القسم</option>
+                        <option value="technical">دعم فني</option>
+                        <option value="billing">الفواتير والدفع</option>
+                        <option value="service">خدمة العملاء</option>
+                        <option value="other">أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="priority">الأولوية:</label>
+                    <select id="priority" required>
+                        <option value="low">منخفض</option>
+                        <option value="medium">متوسط</option>
+                        <option value="high">عالي</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">وصف المشكلة:</label>
+                    <textarea id="description" required></textarea>
+                </div>
+                <button type="submit" class="btn">إرسال التذكرة</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كشف الحساب - KayanTeck</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+        .page-title {
+            color: #ff7700;
+            border-bottom: 2px solid #ff7700;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .card {
+            background-color: #2d2d2d;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .filter-item label {
+            margin-bottom: 5px;
+            color: #ff7700;
+        }
+        .filter-item input, .filter-item select {
+            padding: 8px;
+            background: #444;
+            color: white;
+            border: 1px solid #666;
+            border-radius: 4px;
+            width: 180px;
+        }
+        .btn {
+            padding: 8px 16px;
+            background-color: #ff7700;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            align-self: flex-end;
+            margin-top: 25px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #444;
+        }
+        th {
+            background-color: #444;
+            color: #ff7700;
+        }
+        .transaction-deposit {
+            color: #00cc66;
+        }
+        .transaction-withdrawal {
+            color: #ff3366;
+        }
+        .summary {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding: 15px;
+            background: #1a1a1a;
+            border-radius: 8px;
+        }
+        .summary-item {
+            text-align: center;
+        }
+        .summary-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .summary-deposit .summary-value {
+            color: #00cc66;
+        }
+        .summary-withdrawal .summary-value {
+            color: #ff3366;
+        }
+        .summary-balance .summary-value {
+            color: #ff7700;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="page-title">كشف الحساب</h2>
+    
+    <div class="card">
+        <h3>تصفية كشف الحساب</h3>
+        <div class="filters">
+            <div class="filter-item">
+                <label for="from-date">من تاريخ:</label>
+                <input type="date" id="from-date">
+            </div>
+            <div class="filter-item">
+                <label for="to-date">إلى تاريخ:</label>
+                <input type="date" id="to-date">
+            </div>
+            <div class="filter-item">
+                <label for="transaction-type">نوع المعاملة:</label>
+                <select id="transaction-type">
+                    <option value="">جميع المعاملات</option>
+                    <option value="deposit">إيداع</option>
+                    <option value="withdrawal">سحب</option>
+                </select>
+            </div>
+            <button class="btn">عرض</button>
+        </div>
+
+        <div class="summary">
+            <div class="summary-item summary-deposit">
+                <div>إجمالي الإيداعات</div>
+                <div class="summary-value">1,550 ر.س</div>
+            </div>
+            <div class="summary-item summary-withdrawal">
+                <div>إجمالي السحوبات</div>
+                <div class="summary-value">650 ر.س</div>
+            </div>
+            <div class="summary-item summary-balance">
+                <div>الرصيد الحالي</div>
+                <div class="summary-value">900 ر.س</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>التاريخ</th>
+                    <th>وصف المعاملة</th>
+                    <th>رقم المرجع</th>
+                    <th>الإيداعات</th>
+                    <th>السحوبات</th>
+                    <th>الرصيد</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2023-10-15</td>
+                    <td>إيداع عبر التحويل البنكي</td>
+                    <td>DEP-1001</td>
+                    <td class="transaction-deposit">500 ر.س</td>
+                    <td></td>
+                    <td>900 ر.س</td>
+                </tr>
+                <tr>
+                    <td>2023-10-15</td>
+                    <td>سحب إلى الحساب البنكي</td>
+                    <td>WD-2001</td>
+                    <td></td>
+                    <td class="transaction-withdrawal">200 ر.س</td>
+                    <td>400 ر.س</td>
+                </tr>
+                <tr>
+                    <td>2023-10-14</td>
+                    <td>إيداع ببطاقة الائتمان</td>
+                    <td>DEP-1002</td>
+                    <td class="transaction-deposit">300 ر.س</td>
+                    <td></td>
+                    <td>600 ر.س</td>
+                </tr>
+                <tr>
+                    <td>2023-10-13</td>
+                    <td>إيداع بالمحفظة الإلكترونية</td>
+                    <td>DEP-1003</td>
+                    <td class="transaction-deposit">750 ر.س</td>
+                    <td></td>
+                    <td>750 ر.س</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

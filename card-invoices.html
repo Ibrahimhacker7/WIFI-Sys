@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KayanTeck - فواتير الكروت</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --text-color: #f5f5f5;
+            --accent-orange: #ff7700;
+            --accent-red: #ff3366;
+            --accent-gray: #444444;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--secondary-bg);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 10px;
+            background-color: var(--accent-orange);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            margin: 0 2rem;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 20px;
+            border: 1px solid var(--accent-gray);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .menu-toggle {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--accent-orange);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            right: -var(--sidebar-width);
+            top: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--secondary-bg);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+            transition: right 0.3s ease;
+            z-index: 99;
+            overflow-y: auto;
+            padding-top: 1rem;
+        }
+
+        .sidebar.open {
+            right: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid var(--accent-gray);
+        }
+
+        .sidebar-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-left: 10px;
+            background-color: var(--accent-orange);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 1.5rem;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            background-color: var(--accent-gray);
+        }
+
+        .menu-item i {
+            margin-left: 10px;
+            width: 20px;
+            text-align: center;
+            color: var(--accent-orange);
+        }
+
+        .submenu {
+            list-style: none;
+            padding-right: 2rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .submenu.open {
+            display: block;
+        }
+
+        .submenu li {
+            margin-bottom: 0.3rem;
+        }
+
+        .submenu-item {
+            display: block;
+            padding: 0.6rem 1rem;
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .submenu-item:hover {
+            background-color: var(--accent-gray);
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            padding: 2rem;
+            transition: margin-right 0.3s ease;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-title {
+            margin-bottom: 1.5rem;
+            color: var(--accent-orange);
+            border-bottom: 2px solid var(--accent-orange);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Dashboard Styles */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-orange);
+            font-size: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-red);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            background-color: var(--accent-orange);
+            padding: 1rem;
+            font-weight: bold;
+        }
+
+        .card-body {
+            padding: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 0.8rem;
+            text-align: right;
+            border-bottom: 1px solid var(--accent-gray);
+        }
+
+        th {
+            background-color: var(--accent-gray);
+            color: var(--accent-orange);
+        }
+
+        tr:hover {
+            background-color: rgba(255, 119, 0, 0.1);
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-disable {
+            background-color: var(--accent-red);
+            color: white;
+        }
+
+        .btn-remove {
+            background-color: var(--accent-gray);
+            color: white;
+        }
+        
+        .btn-orange {
+            background-color: var(--accent-orange);
+            color: white;
+        }
+        
+        .btn-gray {
+            background-color: var(--accent-gray);
+            color: white;
+        }
+        
+        .btn-green {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        /* Filters Styles */
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            margin-bottom: 0.5rem;
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 0.8rem;
+            border-radius: 4px;
+            border: 1px solid var(--accent-gray);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        /* Invoice Actions */
+        .invoice-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .paid {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .pending {
+            background-color: #FF9800;
+            color: white;
+        }
+
+        .cancelled {
+            background-color: #f44336;
+            color: white;
+        }
+
+        /* WiFi Cards Page Styles */
+        .cards-table {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .stats-grid, .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                padding: 1rem;
+            }
+            
+            .search-bar {
+                margin: 0 1rem;
+            }
+            
+            .filters {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 0.8rem;
+            }
+            
+            th, td {
+                padding: 0.5rem;
+            }
+            
+            .btn {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.8rem;
+                margin-bottom: 0.2rem;
+            }
+            
+            .invoice-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-wifi"></i>
+            </div>
+            <h2>KayanTeck</h2>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="ابحث عن كروت الواي فاي...">
+        </div>
+        <div class="menu-toggle" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-wifi"></i>
+            </div>
+            <h3>KayanTeck</h3>
+        </div>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="#" class="menu-item" onclick="navigateTo('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>لوحة التحكم</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="menu-item" onclick="toggleSubmenu('balance-menu')">
+                    <i class="fas fa-wallet"></i>
+                    <span>سجل الرصيد</span>
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="submenu" id="balance-menu">
+                    <li><a href="#" class="submenu-item">عمليات الإيداع</a></li>
+                    <li><a href="#" class="submenu-item">عمليات السحب</a></li>
+                    <li><a href="#" class="submenu-item">كشف الحساب</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="menu-item" onclick="toggleSubmenu('wifi-menu')">
+                    <i class="fas fa-wifi"></i>
+                    <span>كروت الواي فاي</span>
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="submenu" id="wifi-menu">
+                    <li><a href="#" class="submenu-item" onclick="navigateTo('permanent-users')">المستخدمين الدائمين</a></li>
+                    <li><a href="#" class="submenu-item" onclick="navigateTo('card-files')">ملفات الكروت</a></li>
+                    <li><a href="#" class="submenu-item" onclick="navigateTo('card-sales')">مبيعات الكروت</a></li>
+                    <li><a href="#" class="submenu-item" onclick="navigateTo('router-data')">بيانات الراوتر</a></li>
+                    <li><a href="#" class="submenu-item" onclick="navigateTo('card-invoices')">فواتير الكروت</a></li>
+                    <li><a href="#" class="submenu-item" onclick="navigateTo('card-data')">بيانات الكروت</a></li>
+                    <li><a href="#" class="submenu-item" onclick="navigateTo('daily-usage')">الاستهلاك اليومي</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="menu-item" onclick="toggleSubmenu('services-menu')">
+                    <i class="fas fa-cogs"></i>
+                    <span>خدمات البرنامج</span>
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="submenu" id="services-menu">
+                    <li><a href="#" class="submenu-item" onclick="navigateTo('server-connection')">الاتصال بالسيرفر</a></li>
+                    <li><a href="#" class="submenu-item">إعدادات أخرى</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="menu-item" onclick="toggleSubmenu('support-menu')">
+                    <i class="fas fa-headset"></i>
+                    <span>الدعم الفني</span>
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="submenu" id="support-menu">
+                    <li><a href="#" class="submenu-item">التذاكر</a></li>
+                    <li><a href="#" class="submenu-item">الدليل</a></li>
+                    <li><a href="#" class="submenu-item">اتصل بنا</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="main-content">
+        <div class="page active">
+            <h2 class="page-title">فواتير الكروت</h2>
+            
+            <div class="card">
+                <div class="card-header">فلاتر البحث</div>
+                <div class="card-body">
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="from-date">من تاريخ:</label>
+                            <input type="date" id="from-date" title="اختر تاريخ البداية">
+                        </div>
+                        <div class="filter-group">
+                            <label for="to-date">إلى تاريخ:</label>
+                            <input type="date" id="to-date" title="اختر تاريخ النهاية">
+                        </div>
+                        <div class="filter-group">
+                            <label for="card-type">نوع الكارت:</label>
+                            <select id="card-type" title="اختر نوع الكارت">
+                                <option value="">الكل</option>
+                                <option value="3days">3 أيام</option>
+                                <option value="7days">7 أيام</option>
+                                <option value="30days">30 يوم</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="status">الحالة:</label>
+                            <select id="status" title="اختر حالة الفاتورة">
+                                <option value="">الكل</option>
+                                <option value="paid">مدفوع</option>
+                                <option value="pending">معلق</option>
+                                <option value="cancelled">ملغي</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-orange" onclick="filterInvoices()">بحث</button>
+                        <button class="btn btn-gray" onclick="resetFilters()">إعادة الضبط</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">الفواتير</div>
+                <div class="card-body">
+                    <div class="cards-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>رقم الفاتورة</th>
+                                    <th>التاريخ</th>
+                                    <th>العميل</th>
+                                    <th>نوع الكارت</th>
+                                    <th>المبلغ</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#INV-2024-001</td>
+                                    <td>2024-07-20</td>
+                                    <td>إبراهيم صلاح</td>
+                                    <td>30 يوم</td>
+                                    <td>50.00 ج.م</td>
+                                    <td><span class="status-badge paid">مدفوع</span></td>
+                                    <td>
+                                        <div class="invoice-actions">
+                                            <button class="btn btn-orange" onclick="viewInvoice('INV-2024-001')">عرض</button>
+                                            <button class="btn btn-green" onclick="downloadInvoice('INV-2024-001')">تحميل</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#INV-2024-002</td>
+                                    <td>2024-07-19</td>
+                                    <td>محمد علي</td>
+                                    <td>7 أيام</td>
+                                    <td>15.00 ج.م</td>
+                                    <td><span class="status-badge pending">معلق</span></td>
+                                    <td>
+                                        <div class="invoice-actions">
+                                            <button class="btn btn-orange" onclick="viewInvoice('INV-2024-002')">عرض</button>
+                                            <button class="btn btn-green" onclick="downloadInvoice('INV-2024-002')">تحميل</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#INV-2024-003</td>
+                                    <td>2024-07-18</td>
+                                    <td>أحمد محمود</td>
+                                    <td>3 أيام</td>
+                                    <td>7.00 ج.م</td>
+                                    <td><span class="status-badge paid">مدفوع</span></td>
+                                    <td>
+                                        <div class="invoice-actions">
+                                            <button class="btn btn-orange" onclick="viewInvoice('INV-2024-003')">عرض</button>
+                                            <button class="btn btn-green" onclick="downloadInvoice('INV-2024-003')">تحميل</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#INV-2024-004</td>
+                                    <td>2024-07-17</td>
+                                    <td>فاطمة الزهراء</td>
+                                    <td>30 يوم</td>
+                                    <td>50.00 ج.م</td>
+                                    <td><span class="status-badge cancelled">ملغي</span></td>
+                                    <td>
+                                        <div class="invoice-actions">
+                                            <button class="btn btn-orange" onclick="viewInvoice('INV-2024-004')">عرض</button>
+                                            <button class="btn btn-green" onclick="downloadInvoice('INV-2024-004')">تحميل</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#INV-2024-005</td>
+                                    <td>2024-07-16</td>
+                                    <td>يوسف حسن</td>
+                                    <td>7 أيام</td>
+                                    <td>15.00 ج.م</td>
+                                    <td><span class="status-badge paid">مدفوع</span></td>
+                                    <td>
+                                        <div class="invoice-actions">
+                                            <button class="btn btn-orange" onclick="viewInvoice('INV-2024-005')">عرض</button>
+                                            <button class="btn btn-green" onclick="downloadInvoice('INV-2024-005')">تحميل</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+            
+            const mainContent = document.getElementById('main-content');
+            if (sidebar.classList.contains('open')) {
+                mainContent.style.marginRight = '280px';
+            } else {
+                mainContent.style.marginRight = '0';
+            }
+        }
+
+        // Toggle Submenu
+        function toggleSubmenu(id) {
+            const submenu = document.getElementById(id);
+            submenu.classList.toggle('open');
+        }
+
+        // Page navigation
+        function navigateTo(page) {
+            // Load page content
+            fetch(`pages/${page}.html`)
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('page-content').innerHTML = html;
+                    
+                    // Close sidebar on mobile after navigation
+                    if (window.innerWidth < 768) {
+                        const sidebar = document.getElementById('sidebar');
+                        if (sidebar.classList.contains('open')) {
+                            toggleSidebar();
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading page:', error);
+                    document.getElementById('page-content').innerHTML = `
+                        <div class="page active">
+                            <h2 class="page-title">خطأ في تحميل الصفحة</h2>
+                            <p>عذراً، حدث خطأ أثناء تحميل الصفحة المطلوبة.</p>
+                        </div>
+                    `;
+                });
+        }
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const menuToggle = document.querySelector('.menu-toggle');
+            
+            if (!sidebar.contains(event.target) && !menuToggle.contains(event.target) && sidebar.classList.contains('open')) {
+                toggleSidebar();
+            }
+        });
+
+        // Filter functions for invoices page
+        function filterInvoices() {
+            const fromDate = document.getElementById('from-date').value;
+            const toDate = document.getElementById('to-date').value;
+            const cardType = document.getElementById('card-type').value;
+            const status = document.getElementById('status').value;
+            
+            console.log('تصفية الفواتير:', { fromDate, toDate, cardType, status });
+            alert('تم تطبيق عوامل التصفية بنجاح');
+        }
+
+        function resetFilters() {
+            document.getElementById('from-date').value = '';
+            document.getElementById('to-date').value = '';
+            document.getElementById('card-type').value = '';
+            document.getElementById('status').value = '';
+            
+            console.log('تم إعادة ضبط الفلاتر');
+            alert('تم إعادة ضبط الفلاتر وعرض جميع الفواتير');
+        }
+
+        function viewInvoice(invoiceId) {
+            console.log('عرض الفاتورة:', invoiceId);
+            alert(`سيتم عرض تفاصيل الفاتورة ${invoiceId}`);
+        }
+
+        function downloadInvoice(invoiceId) {
+            console.log('تحميل الفاتورة:', invoiceId);
+            alert(`سيتم تحميل الفاتورة ${invoiceId} بصيغة PDF`);
+        }
+    </script>
+</body>
+</html>
